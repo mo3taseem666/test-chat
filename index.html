@@ -572,6 +572,8 @@
         <script>
             let socket = null;
             let currentChatId = null;
+            let currentUserId = null;
+            let displayedMessages = new Set();
 
             // Create floating hearts animation
             function createFloatingHearts() {
@@ -655,6 +657,9 @@
                     updateStatus('Connected to chat server', 'connected');
                     addMessage('✅ Successfully connected to chat server', 'system');
                     updateButtons(true);
+                    
+                    // Store current user info
+                    currentUserId = socket.id;
                 });
 
                 socket.on('disconnect', () => {
@@ -691,12 +696,40 @@
 
                 // Message events
                 socket.on('message:new', data => {
-                    // Check if this message is from the current user
-                    const isOwnMessage = data.message.sender.id === socket.id || data.message.sender._id === socket.auth?.userId;
-                    const messageType = isOwnMessage ? 'sent' : 'received';
-                    const displayName = isOwnMessage ? 'You' : data.message.sender.username;
+                    // Prevent duplicate messages
+                    const messageId = data.message._id || data.message.id;
+                    if (messageId && displayedMessages.has(messageId)) {
+                        return;
+                    }
                     
-                    addMessage(`${displayName}: ${data.message.content}`, messageType);
+                    // Check if this message is from the current user
+                    const isOwnMessage = data.message.sender._id === currentUserId || 
+                                       data.message.sender.id === currentUserId;
+                    
+                    if (isOwnMessage) {
+                        addMessage(`You: ${data.message.content}`, 'sent');
+                    } else {
+                        addMessage(`${data.message.sender.username}: ${data.message.content}`, 'received');
+                    }
+                    
+                    if (messageId) {
+                        displayedMessages.add(messageId);
+                    }
+                });
+
+                socket.on('message:sent', data => {
+                    // Prevent duplicate messages
+                    const messageId = data.message._id || data.message.id;
+                    if (messageId && displayedMessages.has(messageId)) {
+                        return;
+                    }
+                    
+                    // This confirms our own message was sent successfully
+                    addMessage(`You: ${data.message.content}`, 'sent');
+                    
+                    if (messageId) {
+                        displayedMessages.add(messageId);
+                    }
                 });
 
                 socket.on('message:edited', data => {
