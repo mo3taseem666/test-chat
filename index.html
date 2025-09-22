@@ -6,7 +6,7 @@
         <title>Work Hub - Chat Client ✨ Made with 💖 for Sara</title>
         <style>
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-            
+
             * {
                 margin: 0;
                 padding: 0;
@@ -14,9 +14,21 @@
             }
 
             :root {
-                --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-                --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                --primary-gradient: linear-gradient(
+                    135deg,
+                    #667eea 0%,
+                    #764ba2 100%
+                );
+                --secondary-gradient: linear-gradient(
+                    135deg,
+                    #f093fb 0%,
+                    #f5576c 100%
+                );
+                --accent-gradient: linear-gradient(
+                    135deg,
+                    #4facfe 0%,
+                    #00f2fe 100%
+                );
                 --success-color: #10b981;
                 --error-color: #ef4444;
                 --warning-color: #f59e0b;
@@ -24,15 +36,29 @@
                 --text-light: #6b7280;
                 --bg-light: #f8fafc;
                 --card-bg: rgba(255, 255, 255, 0.9);
-                --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-                --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                --shadow-soft:
+                    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+                    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                --shadow-hover:
+                    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                    0 10px 10px -5px rgba(0, 0, 0, 0.04);
                 --border-radius: 16px;
                 --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             body {
-                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+                font-family:
+                    'Inter',
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #667eea 0%,
+                    #764ba2 50%,
+                    #f093fb 100%
+                );
                 min-height: 100vh;
                 padding: 20px;
                 display: flex;
@@ -146,8 +172,13 @@
             }
 
             @keyframes pulse {
-                0%, 100% { transform: scale(1); }
-                50% { transform: scale(1.05); }
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
             }
 
             .status {
@@ -170,7 +201,12 @@
                 left: -100%;
                 width: 100%;
                 height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent
+                );
                 transition: var(--transition);
             }
 
@@ -273,7 +309,12 @@
                 left: -100%;
                 width: 100%;
                 height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent
+                );
                 transition: var(--transition);
             }
 
@@ -456,23 +497,23 @@
                     margin: 10px;
                     padding: 20px;
                 }
-                
+
                 .header h1 {
                     font-size: 2rem;
                 }
-                
+
                 .messages {
                     height: 350px;
                 }
-                
+
                 .config .btn-group {
                     flex-direction: column;
                 }
-                
+
                 .controls {
                     flex-direction: column;
                 }
-                
+
                 .input-group {
                     flex-direction: column;
                 }
@@ -484,21 +525,29 @@
             }
 
             @keyframes sparkle {
-                0% { transform: scale(1) rotate(0deg); }
-                100% { transform: scale(1.1) rotate(180deg); }
+                0% {
+                    transform: scale(1) rotate(0deg);
+                }
+                100% {
+                    transform: scale(1.1) rotate(180deg);
+                }
             }
         </style>
     </head>
     <body>
         <div class="floating-hearts" id="floatingHearts"></div>
-        
+
         <div class="container">
             <div class="header">
-                <h1><span class="sparkle">✨</span> Work Hub - Real-time Chat Client <span class="sparkle">✨</span></h1>
-                <p class="subtitle">Test your Socket.IO chat system with this beautiful interface</p>
-                <div class="dedication">
-                    💖 Made with love for Sara 💖
-                </div>
+                <h1>
+                    <span class="sparkle">✨</span> Work Hub - Real-time Chat
+                    Client <span class="sparkle">✨</span>
+                </h1>
+                <p class="subtitle">
+                    Test your Socket.IO chat system with this beautiful
+                    interface
+                </p>
+                <div class="dedication">💖 Made with love for Sara 💖</div>
             </div>
 
             <div class="config">
@@ -512,6 +561,7 @@
 
                 <label>🔑 Access Token:</label>
                 <input
+                    value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGQxNWZkNzA4MjYyZmRkMTVmODE3NzciLCJlbWFpbCI6InNhcmFAc2FyYS5jb20iLCJyb2xlIjoic3lzdGVtX2FkbWluIiwib3JnYW5pemF0aW9uSWQiOiI2OGQxMTE2MmM0OTE3M2M0NDU5M2I2NmEiLCJpYXQiOjE3NTg1NTIwMjYsImV4cCI6MTc1OTE1NjgyNiwiYXVkIjoid29yay1odWItdXNlcnMiLCJpc3MiOiJ3b3JrLWh1YiJ9.fcRA5L9IGAjEQkpXtKNmCho2Kn1BPgQv7HvrrBP4TTU"
                     type="text"
                     id="accessToken"
                     placeholder="Paste your JWT access token here"
@@ -519,39 +569,108 @@
 
                 <label>💬 Chat ID:</label>
                 <input
+                    value="68d161b008262fdd15f817e5"
                     type="text"
                     id="chatId"
                     placeholder="Enter chat ID to join"
                 />
 
                 <div class="btn-group">
-                    <button onclick="connect()" id="connectBtn" class="btn btn-primary">🚀 Connect</button>
-                    <button onclick="disconnect()" id="disconnectBtn" class="btn btn-secondary" disabled>
+                    <button
+                        onclick="connect()"
+                        id="connectBtn"
+                        class="btn btn-primary"
+                    >
+                        🚀 Connect
+                    </button>
+                    <button
+                        onclick="disconnect()"
+                        id="disconnectBtn"
+                        class="btn btn-secondary"
+                        disabled
+                    >
                         🔌 Disconnect
                     </button>
                 </div>
             </div>
 
             <div id="status" class="status disconnected">🔴 Disconnected</div>
+            <div
+                id="messageModeStatus"
+                class="status"
+                style="
+                    background: rgba(79, 172, 254, 0.1);
+                    color: #4facfe;
+                    border: 1px solid rgba(79, 172, 254, 0.3);
+                    margin-bottom: 16px;
+                "
+            >
+                🔄 Message Mode: AUTO
+            </div>
 
             <div class="controls">
-                <button onclick="joinChat()" id="joinBtn" class="btn btn-accent" disabled>
+                <button
+                    onclick="joinChat()"
+                    id="joinBtn"
+                    class="btn btn-accent"
+                    disabled
+                >
                     🏠 Join Chat
                 </button>
-                <button onclick="leaveChat()" id="leaveBtn" class="btn btn-secondary" disabled>
+                <button
+                    onclick="leaveChat()"
+                    id="leaveBtn"
+                    class="btn btn-secondary"
+                    disabled
+                >
                     👋 Leave Chat
                 </button>
-                <button onclick="startTyping()" id="typingBtn" class="btn btn-primary" disabled>
+                <button
+                    onclick="startTyping()"
+                    id="typingBtn"
+                    class="btn btn-primary"
+                    disabled
+                >
                     ⌨️ Start Typing
                 </button>
-                <button onclick="stopTyping()" id="stopTypingBtn" class="btn btn-secondary" disabled>
+                <button
+                    onclick="stopTyping()"
+                    id="stopTypingBtn"
+                    class="btn btn-secondary"
+                    disabled
+                >
                     ⏹️ Stop Typing
+                </button>
+                <button
+                    onclick="toggleMessageMode()"
+                    id="messageModeBtn"
+                    class="btn btn-accent"
+                    disabled
+                >
+                    🔄 Toggle Message Mode
+                </button>
+                <button
+                    onclick="testCSS()"
+                    id="testCSSBtn"
+                    class="btn btn-primary"
+                    disabled
+                >
+                    🧪 Test CSS
+                </button>
+                <button
+                    onclick="setUserIdFromToken()"
+                    id="setUserIdBtn"
+                    class="btn btn-secondary"
+                    disabled
+                >
+                    🔧 Set User ID
                 </button>
             </div>
 
             <div id="messages" class="messages">
                 <div class="message system">
-                    🌟 Welcome to your beautiful chat client, Sara! Connect to start chatting. 🌟
+                    🌟 Welcome to your beautiful chat client, Sara! Connect to
+                    start chatting. 🌟
                 </div>
             </div>
 
@@ -562,7 +681,12 @@
                     placeholder="💭 Type your message here..."
                     disabled
                 />
-                <button onclick="sendMessage()" id="sendBtn" class="btn btn-primary" disabled>
+                <button
+                    onclick="sendMessage()"
+                    id="sendBtn"
+                    class="btn btn-primary"
+                    disabled
+                >
                     💌 Send
                 </button>
             </div>
@@ -574,17 +698,19 @@
             let currentChatId = null;
             let currentUserId = null;
             let displayedMessages = new Set();
+            let messageMode = 'auto'; // 'auto', 'sent', 'received'
 
             // Create floating hearts animation
             function createFloatingHearts() {
-                const heartsContainer = document.getElementById('floatingHearts');
-                
+                const heartsContainer =
+                    document.getElementById('floatingHearts');
+
                 function createHeart() {
                     const heart = document.createElement('div');
                     heart.className = 'heart';
                     heart.innerHTML = '💖';
                     heart.style.left = Math.random() * 100 + '%';
-                    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    heart.style.animationDuration = Math.random() * 5 + 5 + 's';
                     heart.style.animationDelay = Math.random() * 2 + 's';
                     heartsContainer.appendChild(heart);
 
@@ -595,7 +721,7 @@
 
                 // Create hearts periodically
                 setInterval(createHeart, 3000);
-                
+
                 // Create initial hearts
                 for (let i = 0; i < 5; i++) {
                     setTimeout(createHeart, i * 1000);
@@ -614,31 +740,77 @@
             }
 
             function addMessage(content, type = 'system') {
+                console.log(
+                    `📝 Adding message: "${content}" with type: "${type}"`
+                );
+                console.log('currentUserId:', currentUserId);
+
                 const messagesEl = document.getElementById('messages');
                 const messageEl = document.createElement('div');
                 messageEl.className = `message ${type}`;
                 messageEl.textContent = content;
+
+                // Debug: Check if CSS classes are applied
+                console.log(`🎨 Applied classes: ${messageEl.className}`);
+
+                // Add inline styles as fallback to test CSS
+                if (type === 'sent') {
+                    messageEl.style.background =
+                        'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    messageEl.style.color = 'white';
+                    messageEl.style.marginLeft = 'auto';
+                    messageEl.style.borderBottomRightRadius = '4px';
+                    console.log('🎨 Applied SENT inline styles');
+                } else if (type === 'received') {
+                    messageEl.style.background = 'rgba(255, 255, 255, 0.9)';
+                    messageEl.style.color = '#1f2937';
+                    messageEl.style.marginRight = 'auto';
+                    messageEl.style.borderBottomLeftRadius = '4px';
+                    console.log('🎨 Applied RECEIVED inline styles');
+                }
+
                 messagesEl.appendChild(messageEl);
                 messagesEl.scrollTop = messagesEl.scrollHeight;
+            }
+
+            function debugMessage(data, eventType) {
+                console.log(`🔍 ${eventType} Debug:`, {
+                    currentUserId,
+                    currentSocketId: socket?.id,
+                    messageData: data,
+                    senderInfo: data.message?.sender
+                });
             }
 
             function updateButtons(connected = false, joined = false) {
                 document.getElementById('connectBtn').disabled = connected;
                 document.getElementById('disconnectBtn').disabled = !connected;
                 document.getElementById('joinBtn').disabled = !connected;
-                document.getElementById('leaveBtn').disabled = !connected || !joined;
-                document.getElementById('typingBtn').disabled = !connected || !joined;
-                document.getElementById('stopTypingBtn').disabled = !connected || !joined;
-                document.getElementById('messageInput').disabled = !connected || !joined;
-                document.getElementById('sendBtn').disabled = !connected || !joined;
+                document.getElementById('leaveBtn').disabled =
+                    !connected || !joined;
+                document.getElementById('typingBtn').disabled =
+                    !connected || !joined;
+                document.getElementById('stopTypingBtn').disabled =
+                    !connected || !joined;
+                document.getElementById('messageModeBtn').disabled = !connected;
+                document.getElementById('testCSSBtn').disabled = !connected;
+                document.getElementById('setUserIdBtn').disabled = !connected;
+                document.getElementById('messageInput').disabled =
+                    !connected || !joined;
+                document.getElementById('sendBtn').disabled =
+                    !connected || !joined;
             }
 
             function connect() {
                 const serverUrl = document.getElementById('serverUrl').value;
-                const accessToken = document.getElementById('accessToken').value;
+                const accessToken =
+                    document.getElementById('accessToken').value;
 
                 if (!accessToken) {
-                    addMessage('🚨 Please enter your access token first!', 'error');
+                    addMessage(
+                        '🚨 Please enter your access token first!',
+                        'error'
+                    );
                     return;
                 }
 
@@ -655,15 +827,52 @@
 
                 socket.on('connect', () => {
                     updateStatus('Connected to chat server', 'connected');
-                    addMessage('✅ Successfully connected to chat server', 'system');
+                    addMessage(
+                        '✅ Successfully connected to chat server',
+                        'system'
+                    );
                     updateButtons(true);
-                    
-                    // Store current user info
-                    currentUserId = socket.id;
+
+                    // Request user info from server first
+                    socket.emit('user:info');
+
+                    // Fallback: if no user info received within 2 seconds, try token extraction
+                    setTimeout(() => {
+                        if (!currentUserId) {
+                            console.log(
+                                '⏰ Timeout: No user info received, trying token fallback'
+                            );
+                            const token =
+                                document.getElementById('accessToken').value;
+                            if (token) {
+                                try {
+                                    const payload = JSON.parse(
+                                        atob(token.split('.')[1])
+                                    );
+                                    currentUserId = payload.userId;
+                                    console.log(
+                                        `🔧 Timeout fallback: Extracted user ID from token: ${currentUserId}`
+                                    );
+                                    addMessage(
+                                        `🔧 Timeout fallback: Using token for user ID: ${currentUserId}`,
+                                        'system'
+                                    );
+                                } catch (e) {
+                                    console.log(
+                                        '❌ Timeout fallback failed:',
+                                        e
+                                    );
+                                }
+                            }
+                        }
+                    }, 2000);
                 });
 
                 socket.on('disconnect', () => {
-                    updateStatus('Disconnected from chat server', 'disconnected');
+                    updateStatus(
+                        'Disconnected from chat server',
+                        'disconnected'
+                    );
                     addMessage('❌ Disconnected from chat server', 'system');
                     updateButtons(false);
                 });
@@ -673,9 +882,53 @@
                     updateStatus('Connection error', 'error');
                 });
 
+                // User info response
+                socket.on('user:info', data => {
+                    console.log('🔍 User info response:', data);
+
+                    if (data && data.user) {
+                        currentUserId = data.user._id || data.user.id;
+                        addMessage(
+                            `👤 Logged in as: ${data.user.username || data.user.email}`,
+                            'system'
+                        );
+                        console.log(
+                            `✅ Current user ID set to: ${currentUserId}`
+                        );
+                    } else {
+                        console.log('❌ No user data received from server');
+                        // Fallback: try to extract user ID from JWT token
+                        const token =
+                            document.getElementById('accessToken').value;
+                        if (token) {
+                            try {
+                                const payload = JSON.parse(
+                                    atob(token.split('.')[1])
+                                );
+                                currentUserId = payload.userId;
+                                console.log(
+                                    `🔧 Fallback: Extracted user ID from token: ${currentUserId}`
+                                );
+                                addMessage(
+                                    `🔧 Using token fallback for user ID: ${currentUserId}`,
+                                    'system'
+                                );
+                            } catch (e) {
+                                console.log(
+                                    '❌ Failed to extract user ID from token:',
+                                    e
+                                );
+                            }
+                        }
+                    }
+                });
+
                 // Chat events
                 socket.on('chat:joined', data => {
-                    addMessage(`🎉 Successfully joined chat: ${data.chatId}`, 'system');
+                    addMessage(
+                        `🎉 Successfully joined chat: ${data.chatId}`,
+                        'system'
+                    );
                     currentChatId = data.chatId;
                     updateButtons(true, true);
                 });
@@ -687,31 +940,66 @@
                 });
 
                 socket.on('user:joined', data => {
-                    addMessage(`🎊 User ${data.userId} joined the chat`, 'system');
+                    addMessage(
+                        `🎊 User ${data.userId} joined the chat`,
+                        'system'
+                    );
                 });
 
                 socket.on('user:left', data => {
-                    addMessage(`👋 User ${data.userId} left the chat`, 'system');
+                    addMessage(
+                        `👋 User ${data.userId} left the chat`,
+                        'system'
+                    );
                 });
 
                 // Message events
                 socket.on('message:new', data => {
+                    console.log('data', data);
+
+                    // Debug the message data
+                    debugMessage(data, 'message:new');
+
                     // Prevent duplicate messages
                     const messageId = data.message._id || data.message.id;
                     if (messageId && displayedMessages.has(messageId)) {
                         return;
                     }
-                    
+
                     // Check if this message is from the current user
-                    const isOwnMessage = data.message.sender._id === currentUserId || 
-                                       data.message.sender.id === currentUserId;
-                    
-                    if (isOwnMessage) {
-                        addMessage(`You: ${data.message.content}`, 'sent');
-                    } else {
-                        addMessage(`${data.message.sender.username}: ${data.message.content}`, 'received');
+                    const messageSenderId =
+                        data.message.sender._id || data.message.sender.id;
+
+                    // Compare user IDs (not socket IDs)
+                    const isOwnMessage = messageSenderId === currentUserId;
+
+                    console.log(`🔍 Message identification:`, {
+                        isOwnMessage,
+                        messageSenderId,
+                        currentUserId,
+                        messageMode,
+                        comparison: `${messageSenderId} === ${currentUserId}`
+                    });
+
+                    // Use manual mode if auto detection fails
+                    let messageType = 'received';
+                    let messageText = `${data.message.sender.username || 'Unknown'}: ${data.message.content}`;
+
+                    if (messageMode === 'auto') {
+                        if (isOwnMessage) {
+                            messageType = 'sent';
+                            messageText = `You: ${data.message.content}`;
+                        }
+                    } else if (messageMode === 'sent') {
+                        messageType = 'sent';
+                        messageText = `You: ${data.message.content}`;
+                    } else if (messageMode === 'received') {
+                        messageType = 'received';
+                        messageText = `${data.message.sender.username || 'Unknown'}: ${data.message.content}`;
                     }
-                    
+
+                    addMessage(messageText, messageType);
+
                     if (messageId) {
                         displayedMessages.add(messageId);
                     }
@@ -723,21 +1011,28 @@
                     if (messageId && displayedMessages.has(messageId)) {
                         return;
                     }
-                    
+
                     // This confirms our own message was sent successfully
+                    // Always show as sent message since this event is for our own messages
                     addMessage(`You: ${data.message.content}`, 'sent');
-                    
+
                     if (messageId) {
                         displayedMessages.add(messageId);
                     }
                 });
 
                 socket.on('message:edited', data => {
-                    addMessage(`✏️ ${data.message.sender.username} edited their message: ${data.message.content}`, 'system');
+                    addMessage(
+                        `✏️ ${data.message.sender.username} edited their message: ${data.message.content}`,
+                        'system'
+                    );
                 });
 
                 socket.on('message:deleted', data => {
-                    addMessage(`🗑️ Message ${data.messageId} was deleted`, 'system');
+                    addMessage(
+                        `🗑️ Message ${data.messageId} was deleted`,
+                        'system'
+                    );
                 });
 
                 // Typing events
@@ -746,12 +1041,18 @@
                 });
 
                 socket.on('typing:stopped', data => {
-                    addMessage(`⌨️ User ${data.userId} stopped typing`, 'system');
+                    addMessage(
+                        `⌨️ User ${data.userId} stopped typing`,
+                        'system'
+                    );
                 });
 
                 // Reaction events
                 socket.on('message:reaction', data => {
-                    addMessage(`👍 Reaction added: ${data.reaction.emoji} (${data.reaction.count})`, 'system');
+                    addMessage(
+                        `👍 Reaction added: ${data.reaction.emoji} (${data.reaction.count})`,
+                        'system'
+                    );
                 });
 
                 socket.on('message:reaction_removed', data => {
@@ -760,7 +1061,10 @@
 
                 // Read events
                 socket.on('messages:read', data => {
-                    addMessage(`👁️ User ${data.userId} read messages`, 'system');
+                    addMessage(
+                        `👁️ User ${data.userId} read messages`,
+                        'system'
+                    );
                 });
             }
 
@@ -796,7 +1100,61 @@
 
             function stopTyping() {
                 if (currentChatId) {
-                    socket.emit('message:stop_typing', { chatId: currentChatId });
+                    socket.emit('message:stop_typing', {
+                        chatId: currentChatId
+                    });
+                }
+            }
+
+            function toggleMessageMode() {
+                const modes = ['auto', 'sent', 'received'];
+                const currentIndex = modes.indexOf(messageMode);
+                messageMode = modes[(currentIndex + 1) % modes.length];
+
+                const btn = document.getElementById('messageModeBtn');
+                btn.textContent = `🔄 Mode: ${messageMode.toUpperCase()}`;
+
+                const statusEl = document.getElementById('messageModeStatus');
+                statusEl.textContent = `🔄 Message Mode: ${messageMode.toUpperCase()}`;
+
+                addMessage(
+                    `🔄 Message mode changed to: ${messageMode.toUpperCase()}`,
+                    'system'
+                );
+            }
+
+            function testCSS() {
+                console.log('🧪 Testing CSS classes...');
+                addMessage('🔵 This should be BLUE (sent)', 'sent');
+                addMessage('⚪ This should be WHITE (received)', 'received');
+                addMessage(
+                    '🔷 This should be BLUE CENTERED (system)',
+                    'system'
+                );
+                addMessage('🔴 This should be RED CENTERED (error)', 'error');
+            }
+
+            function setUserIdFromToken() {
+                const token = document.getElementById('accessToken').value;
+                if (!token) {
+                    addMessage('❌ No access token found!', 'error');
+                    return;
+                }
+
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    currentUserId = payload.userId;
+                    console.log(`🔧 Manual: Set user ID to: ${currentUserId}`);
+                    addMessage(
+                        `🔧 Manual: User ID set to: ${currentUserId}`,
+                        'system'
+                    );
+                } catch (e) {
+                    console.log('❌ Failed to extract user ID from token:', e);
+                    addMessage(
+                        '❌ Failed to extract user ID from token',
+                        'error'
+                    );
                 }
             }
 
@@ -818,19 +1176,23 @@
             }
 
             // Allow sending message with Enter key
-            document.getElementById('messageInput').addEventListener('keypress', function (e) {
-                if (e.key === 'Enter') {
-                    sendMessage();
-                }
-            });
+            document
+                .getElementById('messageInput')
+                .addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
 
             // Initialize
             updateButtons(false);
             createFloatingHearts();
 
             // Add some sparkle to the page
-            document.addEventListener('DOMContentLoaded', function() {
-                console.log('💖 This beautiful chat client was made with love for Sara! 💖');
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log(
+                    '💖 This beautiful chat client was made with love for Sara! 💖'
+                );
             });
         </script>
     </body>
