@@ -691,11 +691,12 @@
 
                 // Message events
                 socket.on('message:new', data => {
-                    addMessage(`${data.message.sender.username}: ${data.message.content}`, 'received');
-                });
-
-                socket.on('message:sent', data => {
-                    addMessage(`You: ${data.message.content}`, 'sent');
+                    // Check if this message is from the current user
+                    const isOwnMessage = data.message.sender.id === socket.id || data.message.sender._id === socket.auth?.userId;
+                    const messageType = isOwnMessage ? 'sent' : 'received';
+                    const displayName = isOwnMessage ? 'You' : data.message.sender.username;
+                    
+                    addMessage(`${displayName}: ${data.message.content}`, messageType);
                 });
 
                 socket.on('message:edited', data => {
