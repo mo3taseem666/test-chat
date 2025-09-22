@@ -3,159 +3,506 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Work Hub - Chat Client</title>
+        <title>Work Hub - Chat Client ✨ Made with 💖 for Sara</title>
         <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+            
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                --success-color: #10b981;
+                --error-color: #ef4444;
+                --warning-color: #f59e0b;
+                --text-dark: #1f2937;
+                --text-light: #6b7280;
+                --bg-light: #f8fafc;
+                --card-bg: rgba(255, 255, 255, 0.9);
+                --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                --border-radius: 16px;
+                --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
             body {
-                font-family: Arial, sans-serif;
-                max-width: 800px;
-                margin: 0 auto;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+                min-height: 100vh;
                 padding: 20px;
-                background-color: #f5f5f5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow-x: hidden;
             }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="30" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .floating-hearts {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .heart {
+                position: absolute;
+                color: rgba(255, 192, 203, 0.3);
+                font-size: 20px;
+                animation: float 8s infinite linear;
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translateY(100vh) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+
             .container {
-                background: white;
-                border-radius: 10px;
-                padding: 20px;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                background: var(--card-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: var(--border-radius);
+                padding: 32px;
+                box-shadow: var(--shadow-soft);
+                width: 100%;
+                max-width: 900px;
+                position: relative;
+                z-index: 2;
+                transition: var(--transition);
             }
+
+            .container:hover {
+                box-shadow: var(--shadow-hover);
+                transform: translateY(-2px);
+            }
+
             .header {
                 text-align: center;
-                margin-bottom: 20px;
-                color: #333;
+                margin-bottom: 32px;
+                position: relative;
             }
-            .status {
-                padding: 10px;
-                border-radius: 5px;
-                margin-bottom: 20px;
-                font-weight: bold;
+
+            .header h1 {
+                background: var(--primary-gradient);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+                line-height: 1.2;
             }
-            .connected {
-                background-color: #d4edda;
-                color: #155724;
-                border: 1px solid #c3e6cb;
+
+            .header .subtitle {
+                color: var(--text-light);
+                font-size: 1.1rem;
+                font-weight: 400;
+                margin-bottom: 16px;
             }
-            .disconnected {
-                background-color: #f8d7da;
-                color: #721c24;
-                border: 1px solid #f5c6cb;
-            }
-            .error {
-                background-color: #f8d7da;
-                color: #721c24;
-                border: 1px solid #f5c6cb;
-            }
-            .messages {
-                height: 400px;
-                overflow-y: auto;
-                border: 1px solid #ddd;
-                padding: 10px;
-                margin-bottom: 20px;
-                background-color: #fafafa;
-            }
-            .message {
-                margin-bottom: 10px;
-                padding: 8px;
-                border-radius: 5px;
-            }
-            .message.sent {
-                background-color: #007bff;
+
+            .dedication {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--secondary-gradient);
                 color: white;
-                margin-left: 20%;
-            }
-            .message.received {
-                background-color: #e9ecef;
-                color: #333;
-                margin-right: 20%;
-            }
-            .message.system {
-                background-color: #fff3cd;
-                color: #856404;
-                text-align: center;
-                font-style: italic;
-            }
-            .message.error {
-                background-color: #f8d7da;
-                color: #721c24;
-                text-align: center;
-            }
-            .input-group {
-                display: flex;
-                gap: 10px;
-            }
-            .input-group input {
-                flex: 1;
-                padding: 10px;
-                border: 1px solid #ddd;
-                border-radius: 5px;
-                font-size: 16px;
-            }
-            .input-group button {
-                padding: 10px 20px;
-                background-color: #007bff;
-                color: white;
-                border: none;
-                border-radius: 5px;
-                cursor: pointer;
-                font-size: 16px;
-            }
-            .input-group button:hover {
-                background-color: #0056b3;
-            }
-            .input-group button:disabled {
-                background-color: #6c757d;
-                cursor: not-allowed;
-            }
-            .controls {
-                margin-bottom: 20px;
-                display: flex;
-                gap: 10px;
-                flex-wrap: wrap;
-            }
-            .controls button {
                 padding: 8px 16px;
-                border: 1px solid #ddd;
-                border-radius: 5px;
-                background-color: white;
-                cursor: pointer;
+                border-radius: 50px;
+                font-size: 0.9rem;
+                font-weight: 500;
+                box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+                animation: pulse 2s infinite;
             }
-            .controls button:hover {
-                background-color: #f8f9fa;
+
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
             }
-            .controls button.active {
-                background-color: #007bff;
+
+            .status {
+                padding: 16px 20px;
+                border-radius: 12px;
+                margin-bottom: 24px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: var(--transition);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .status::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: var(--transition);
+            }
+
+            .status:hover::before {
+                left: 100%;
+                transition: left 0.5s ease;
+            }
+
+            .connected {
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
+                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
             }
+
+            .disconnected {
+                background: linear-gradient(135deg, #ef4444, #dc2626);
+                color: white;
+                box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            }
+
+            .error {
+                background: linear-gradient(135deg, #f59e0b, #d97706);
+                color: white;
+                box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            }
+
             .config {
-                background-color: #f8f9fa;
-                padding: 15px;
-                border-radius: 5px;
-                margin-bottom: 20px;
+                background: rgba(248, 250, 252, 0.8);
+                backdrop-filter: blur(10px);
+                padding: 24px;
+                border-radius: 12px;
+                margin-bottom: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                position: relative;
             }
+
+            .config::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: var(--accent-gradient);
+                border-radius: 12px 12px 0 0;
+            }
+
+            .config label {
+                font-weight: 600;
+                color: var(--text-dark);
+                display: block;
+                margin-top: 16px;
+                margin-bottom: 6px;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .config label:first-child {
+                margin-top: 0;
+            }
+
             .config input {
                 width: 100%;
-                padding: 8px;
-                margin: 5px 0;
-                border: 1px solid #ddd;
+                padding: 12px 16px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(10px);
+                font-size: 14px;
+                transition: var(--transition);
+                color: var(--text-dark);
+            }
+
+            .config input:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                transform: translateY(-1px);
+            }
+
+            .btn {
+                padding: 12px 24px;
+                border: none;
+                border-radius: 8px;
+                font-weight: 500;
+                font-size: 14px;
+                cursor: pointer;
+                transition: var(--transition);
+                position: relative;
+                overflow: hidden;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: var(--transition);
+            }
+
+            .btn:hover::before {
+                left: 100%;
+                transition: left 0.5s ease;
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+
+            .btn:active {
+                transform: translateY(0);
+            }
+
+            .btn-primary {
+                background: var(--primary-gradient);
+                color: white;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn-secondary {
+                background: var(--secondary-gradient);
+                color: white;
+                box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+            }
+
+            .btn-accent {
+                background: var(--accent-gradient);
+                color: white;
+                box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            }
+
+            .btn:disabled {
+                background: #9ca3af;
+                color: #d1d5db;
+                cursor: not-allowed;
+                box-shadow: none;
+                transform: none;
+            }
+
+            .btn:disabled:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .btn:disabled::before {
+                display: none;
+            }
+
+            .config .btn-group {
+                display: flex;
+                gap: 12px;
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+
+            .messages {
+                height: 450px;
+                overflow-y: auto;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 24px;
+                background: rgba(248, 250, 252, 0.5);
+                backdrop-filter: blur(10px);
+                position: relative;
+            }
+
+            .messages::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .messages::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
                 border-radius: 3px;
             }
-            .config label {
-                font-weight: bold;
-                display: block;
-                margin-top: 10px;
+
+            .messages::-webkit-scrollbar-thumb {
+                background: var(--primary-gradient);
+                border-radius: 3px;
+            }
+
+            .message {
+                margin-bottom: 16px;
+                padding: 12px 16px;
+                border-radius: 12px;
+                position: relative;
+                animation: messageSlide 0.3s ease-out;
+                max-width: 80%;
+            }
+
+            @keyframes messageSlide {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .message.sent {
+                background: var(--primary-gradient);
+                color: white;
+                margin-left: auto;
+                border-bottom-right-radius: 4px;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            }
+
+            .message.received {
+                background: rgba(255, 255, 255, 0.9);
+                color: var(--text-dark);
+                margin-right: auto;
+                border-bottom-left-radius: 4px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .message.system {
+                background: var(--accent-gradient);
+                color: white;
+                text-align: center;
+                font-style: italic;
+                margin: 0 auto;
+                border-radius: 50px;
+                font-size: 0.9rem;
+                box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            }
+
+            .message.error {
+                background: linear-gradient(135deg, #ef4444, #dc2626);
+                color: white;
+                text-align: center;
+                margin: 0 auto;
+                box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            }
+
+            .controls {
+                margin-bottom: 24px;
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .input-group {
+                display: flex;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .input-group input {
+                flex: 1;
+                padding: 16px 20px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-radius: 12px;
+                font-size: 16px;
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(10px);
+                transition: var(--transition);
+                color: var(--text-dark);
+            }
+
+            .input-group input:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                transform: translateY(-1px);
+            }
+
+            .input-group input::placeholder {
+                color: var(--text-light);
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    margin: 10px;
+                    padding: 20px;
+                }
+                
+                .header h1 {
+                    font-size: 2rem;
+                }
+                
+                .messages {
+                    height: 350px;
+                }
+                
+                .config .btn-group {
+                    flex-direction: column;
+                }
+                
+                .controls {
+                    flex-direction: column;
+                }
+                
+                .input-group {
+                    flex-direction: column;
+                }
+            }
+
+            .sparkle {
+                display: inline-block;
+                animation: sparkle 1.5s ease-in-out infinite alternate;
+            }
+
+            @keyframes sparkle {
+                0% { transform: scale(1) rotate(0deg); }
+                100% { transform: scale(1.1) rotate(180deg); }
             }
         </style>
     </head>
     <body>
+        <div class="floating-hearts" id="floatingHearts"></div>
+        
         <div class="container">
             <div class="header">
-                <h1>🚀 Work Hub - Real-time Chat Client</h1>
-                <p>
-                    Test your Socket.IO chat system with this interactive client
-                </p>
+                <h1><span class="sparkle">✨</span> Work Hub - Real-time Chat Client <span class="sparkle">✨</span></h1>
+                <p class="subtitle">Test your Socket.IO chat system with this beautiful interface</p>
+                <div class="dedication">
+                    💖 Made with love for Sara 💖
+                </div>
             </div>
 
             <div class="config">
-                <label>Server URL:</label>
+                <label>🌐 Server URL:</label>
                 <input
                     type="text"
                     id="serverUrl"
@@ -163,46 +510,48 @@
                     placeholder="https://work-hub-648u.onrender.com"
                 />
 
-                <label>Access Token:</label>
+                <label>🔑 Access Token:</label>
                 <input
                     type="text"
                     id="accessToken"
                     placeholder="Paste your JWT access token here"
                 />
 
-                <label>Chat ID:</label>
+                <label>💬 Chat ID:</label>
                 <input
                     type="text"
                     id="chatId"
                     placeholder="Enter chat ID to join"
                 />
 
-                <button onclick="connect()" id="connectBtn">Connect</button>
-                <button onclick="disconnect()" id="disconnectBtn" disabled>
-                    Disconnect
-                </button>
+                <div class="btn-group">
+                    <button onclick="connect()" id="connectBtn" class="btn btn-primary">🚀 Connect</button>
+                    <button onclick="disconnect()" id="disconnectBtn" class="btn btn-secondary" disabled>
+                        🔌 Disconnect
+                    </button>
+                </div>
             </div>
 
-            <div id="status" class="status disconnected">Disconnected</div>
+            <div id="status" class="status disconnected">🔴 Disconnected</div>
 
             <div class="controls">
-                <button onclick="joinChat()" id="joinBtn" disabled>
-                    Join Chat
+                <button onclick="joinChat()" id="joinBtn" class="btn btn-accent" disabled>
+                    🏠 Join Chat
                 </button>
-                <button onclick="leaveChat()" id="leaveBtn" disabled>
-                    Leave Chat
+                <button onclick="leaveChat()" id="leaveBtn" class="btn btn-secondary" disabled>
+                    👋 Leave Chat
                 </button>
-                <button onclick="startTyping()" id="typingBtn" disabled>
-                    Start Typing
+                <button onclick="startTyping()" id="typingBtn" class="btn btn-primary" disabled>
+                    ⌨️ Start Typing
                 </button>
-                <button onclick="stopTyping()" id="stopTypingBtn" disabled>
-                    Stop Typing
+                <button onclick="stopTyping()" id="stopTypingBtn" class="btn btn-secondary" disabled>
+                    ⏹️ Stop Typing
                 </button>
             </div>
 
             <div id="messages" class="messages">
                 <div class="message system">
-                    Welcome! Connect to start chatting.
+                    🌟 Welcome to your beautiful chat client, Sara! Connect to start chatting. 🌟
                 </div>
             </div>
 
@@ -210,11 +559,11 @@
                 <input
                     type="text"
                     id="messageInput"
-                    placeholder="Type your message..."
+                    placeholder="💭 Type your message here..."
                     disabled
                 />
-                <button onclick="sendMessage()" id="sendBtn" disabled>
-                    Send
+                <button onclick="sendMessage()" id="sendBtn" class="btn btn-primary" disabled>
+                    💌 Send
                 </button>
             </div>
         </div>
@@ -224,9 +573,41 @@
             let socket = null;
             let currentChatId = null;
 
+            // Create floating hearts animation
+            function createFloatingHearts() {
+                const heartsContainer = document.getElementById('floatingHearts');
+                
+                function createHeart() {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsContainer.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 10000);
+                }
+
+                // Create hearts periodically
+                setInterval(createHeart, 3000);
+                
+                // Create initial hearts
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createHeart, i * 1000);
+                }
+            }
+
             function updateStatus(message, type = 'disconnected') {
                 const statusEl = document.getElementById('status');
-                statusEl.textContent = message;
+                const icons = {
+                    connected: '🟢',
+                    disconnected: '🔴',
+                    error: '⚠️'
+                };
+                statusEl.textContent = `${icons[type]} ${message}`;
                 statusEl.className = `status ${type}`;
             }
 
@@ -243,25 +624,19 @@
                 document.getElementById('connectBtn').disabled = connected;
                 document.getElementById('disconnectBtn').disabled = !connected;
                 document.getElementById('joinBtn').disabled = !connected;
-                document.getElementById('leaveBtn').disabled =
-                    !connected || !joined;
-                document.getElementById('typingBtn').disabled =
-                    !connected || !joined;
-                document.getElementById('stopTypingBtn').disabled =
-                    !connected || !joined;
-                document.getElementById('messageInput').disabled =
-                    !connected || !joined;
-                document.getElementById('sendBtn').disabled =
-                    !connected || !joined;
+                document.getElementById('leaveBtn').disabled = !connected || !joined;
+                document.getElementById('typingBtn').disabled = !connected || !joined;
+                document.getElementById('stopTypingBtn').disabled = !connected || !joined;
+                document.getElementById('messageInput').disabled = !connected || !joined;
+                document.getElementById('sendBtn').disabled = !connected || !joined;
             }
 
             function connect() {
                 const serverUrl = document.getElementById('serverUrl').value;
-                const accessToken =
-                    document.getElementById('accessToken').value;
+                const accessToken = document.getElementById('accessToken').value;
 
                 if (!accessToken) {
-                    addMessage('Please enter your access token!', 'error');
+                    addMessage('🚨 Please enter your access token first!', 'error');
                     return;
                 }
 
@@ -278,15 +653,12 @@
 
                 socket.on('connect', () => {
                     updateStatus('Connected to chat server', 'connected');
-                    addMessage('✅ Connected to chat server', 'system');
+                    addMessage('✅ Successfully connected to chat server', 'system');
                     updateButtons(true);
                 });
 
                 socket.on('disconnect', () => {
-                    updateStatus(
-                        'Disconnected from chat server',
-                        'disconnected'
-                    );
+                    updateStatus('Disconnected from chat server', 'disconnected');
                     addMessage('❌ Disconnected from chat server', 'system');
                     updateButtons(false);
                 });
@@ -298,7 +670,7 @@
 
                 // Chat events
                 socket.on('chat:joined', data => {
-                    addMessage(`✅ Joined chat: ${data.chatId}`, 'system');
+                    addMessage(`🎉 Successfully joined chat: ${data.chatId}`, 'system');
                     currentChatId = data.chatId;
                     updateButtons(true, true);
                 });
@@ -310,25 +682,16 @@
                 });
 
                 socket.on('user:joined', data => {
-                    addMessage(
-                        `👋 User ${data.userId} joined the chat`,
-                        'system'
-                    );
+                    addMessage(`🎊 User ${data.userId} joined the chat`, 'system');
                 });
 
                 socket.on('user:left', data => {
-                    addMessage(
-                        `👋 User ${data.userId} left the chat`,
-                        'system'
-                    );
+                    addMessage(`👋 User ${data.userId} left the chat`, 'system');
                 });
 
                 // Message events
                 socket.on('message:new', data => {
-                    addMessage(
-                        `${data.message.sender.username}: ${data.message.content}`,
-                        'received'
-                    );
+                    addMessage(`${data.message.sender.username}: ${data.message.content}`, 'received');
                 });
 
                 socket.on('message:sent', data => {
@@ -336,17 +699,11 @@
                 });
 
                 socket.on('message:edited', data => {
-                    addMessage(
-                        `✏️ ${data.message.sender.username} edited their message: ${data.message.content}`,
-                        'system'
-                    );
+                    addMessage(`✏️ ${data.message.sender.username} edited their message: ${data.message.content}`, 'system');
                 });
 
                 socket.on('message:deleted', data => {
-                    addMessage(
-                        `🗑️ Message ${data.messageId} was deleted`,
-                        'system'
-                    );
+                    addMessage(`🗑️ Message ${data.messageId} was deleted`, 'system');
                 });
 
                 // Typing events
@@ -355,18 +712,12 @@
                 });
 
                 socket.on('typing:stopped', data => {
-                    addMessage(
-                        `⌨️ User ${data.userId} stopped typing`,
-                        'system'
-                    );
+                    addMessage(`⌨️ User ${data.userId} stopped typing`, 'system');
                 });
 
                 // Reaction events
                 socket.on('message:reaction', data => {
-                    addMessage(
-                        `👍 Reaction added: ${data.reaction.emoji} (${data.reaction.count})`,
-                        'system'
-                    );
+                    addMessage(`👍 Reaction added: ${data.reaction.emoji} (${data.reaction.count})`, 'system');
                 });
 
                 socket.on('message:reaction_removed', data => {
@@ -375,10 +726,7 @@
 
                 // Read events
                 socket.on('messages:read', data => {
-                    addMessage(
-                        `👁️ User ${data.userId} read messages`,
-                        'system'
-                    );
+                    addMessage(`👁️ User ${data.userId} read messages`, 'system');
                 });
             }
 
@@ -388,13 +736,13 @@
                     socket = null;
                 }
                 updateButtons(false);
-                addMessage('Disconnected from server', 'system');
+                addMessage('🔌 Disconnected from server', 'system');
             }
 
             function joinChat() {
                 const chatId = document.getElementById('chatId').value;
                 if (!chatId) {
-                    addMessage('Please enter a chat ID!', 'error');
+                    addMessage('🚨 Please enter a chat ID first!', 'error');
                     return;
                 }
                 socket.emit('chat:join', { chatId });
@@ -414,9 +762,7 @@
 
             function stopTyping() {
                 if (currentChatId) {
-                    socket.emit('message:stop_typing', {
-                        chatId: currentChatId
-                    });
+                    socket.emit('message:stop_typing', { chatId: currentChatId });
                 }
             }
 
@@ -438,16 +784,20 @@
             }
 
             // Allow sending message with Enter key
-            document
-                .getElementById('messageInput')
-                .addEventListener('keypress', function (e) {
-                    if (e.key === 'Enter') {
-                        sendMessage();
-                    }
-                });
+            document.getElementById('messageInput').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
 
             // Initialize
             updateButtons(false);
+            createFloatingHearts();
+
+            // Add some sparkle to the page
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('💖 This beautiful chat client was made with love for Sara! 💖');
+            });
         </script>
     </body>
 </html>
